@@ -10,9 +10,10 @@
  <license>LGPL v2.1</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
 
-  <build_depend>rosidl_default_generators</build_depend>
-  <exec_depend>rosidl_default_runtime</exec_depend>
+  <build_depend>eigen</build_depend>
+  <build_depend>libpcl-all-dev</build_depend>
 
   <depend>builtin_interfaces</depend>
   <depend>nav2_costmap_2d</depend>
@@ -22,23 +23,28 @@
   <depend>std_msgs</depend>
   <depend>std_srvs</depend>
   <depend>laser_geometry</depend>
-  <depend>libpcl-all-dev</depend>
   <depend>pcl_conversions</depend>
   <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>rcl_interfaces</depend>
   <depend>message_filters</depend>
   <depend>tf2_ros</depend>
   <depend>tf2_geometry_msgs</depend>
   <depend>tf2_sensor_msgs</depend>
   <depend>visualization_msgs</depend>
   <depend>openvdb_vendor</depend>
-  <depend>libopenexr-dev</depend>
   <depend>nav2_ros_common</depend>
   <depend>point_cloud_transport</depend>
-  <depend>point_cloud_transport_plugins</depend>
+
+  <exec_depend>libpcl-all</exec_depend>
+  <exec_depend>point_cloud_transport_plugins</exec_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
 
   <test_depend>ament_cmake_gtest</test_depend>
   <test_depend>ament_lint_auto</test_depend>
+
   <member_of_group>rosidl_interface_packages</member_of_group>
+
   <export>
     <costmap_2d plugin="${prefix}/costmap_plugins.xml" />
     <build_type>ament_cmake</build_type>
