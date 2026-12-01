@@ -21,6 +21,8 @@ find_package(laser_geometry REQUIRED)
 find_package(message_filters REQUIRED)
 find_package(pcl_conversions REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+find_package(rcl_interfaces REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(nav2_ros_common REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
@@ -63,6 +65,8 @@ set(dependencies
   message_filters
   pcl_conversions
   rclcpp
+  rclcpp_lifecycle
+  rcl_interfaces
   tf2_ros
   tf2_geometry_msgs
   tf2_sensor_msgs
@@ -106,6 +110,7 @@ target_link_libraries(${library_name}
   rclcpp::rclcpp
   geometry_msgs::geometry_msgs
   rclcpp_lifecycle::rclcpp_lifecycle
+  ${rcl_interfaces_TARGETS}
   sensor_msgs::sensor_msgs
   visualization_msgs::visualization_msgs
   tf2_ros::tf2_ros
