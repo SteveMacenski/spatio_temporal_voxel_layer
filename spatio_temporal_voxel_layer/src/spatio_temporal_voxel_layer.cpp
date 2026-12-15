@@ -155,7 +155,7 @@ void SpatioTemporalVoxelLayer::onInitialize(void)
   if(_publish_voxels)
   {
     _voxel_pub = node->create_publisher<sensor_msgs::msg::PointCloud2>(
-      "voxel_grid", nav2::qos::StandardTopicQoS(1), callback_group_);
+      "~/" + name_ + "/voxel_grid", nav2::qos::StandardTopicQoS(1), callback_group_);
   }
 
   _obstruction_marker_pub = node->create_publisher<visualization_msgs::msg::MarkerArray>(
