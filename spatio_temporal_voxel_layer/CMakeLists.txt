@@ -138,6 +138,8 @@ if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   ament_add_gtest(test_depth_camera_frustum test/test_depth_camera_frustum.cpp)
   target_link_libraries(test_depth_camera_frustum ${library_name})
+  ament_add_gtest(test_measurement_buffer test/test_measurement_buffer.cpp)
+  target_link_libraries(test_measurement_buffer ${library_name})
 endif()
 
 install(TARGETS ${library_name}
