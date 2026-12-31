@@ -135,7 +135,10 @@ void MeasurementBuffer::BufferROSCloud(
     _observation_list.front()._obstruction_filter = _obstruction_filter;
 
     if (_clearing && !_marking) {
-      // no need to buffer points
+      // no need to buffer points, but the reading still needs its time
+      _observation_list.front()._cloud->header.stamp = cloud.header.stamp;
+      _last_updated = clock_->now();
+      RemoveStaleObservations();
       return;
     }
 
