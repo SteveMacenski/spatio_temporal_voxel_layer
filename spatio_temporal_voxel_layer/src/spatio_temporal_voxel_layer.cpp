@@ -1047,6 +1047,9 @@ SpatioTemporalVoxelLayer::dynamicParametersCallback(std::vector<rclcpp::Paramete
         bool enable = parameter.as_bool();
         if (enabled_ != enable) {
           if (enable) {
+            // Start updating a layer that was configured as disabled. Turning the layer off
+            // does not undo this, as updateBounds then clears its costs from the master grid.
+            _enabled = true;
             observation_subscribers_iter sub_it = _observation_subscribers.begin();
             for (; sub_it != _observation_subscribers.end(); ++sub_it) {
               if (*sub_it != nullptr) {
